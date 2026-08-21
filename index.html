@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語科 学習ページ</title>
+    <style>
+        :root {
+            --primary-color: #38b2ac; /* 親しみやすいミントグリーン */
+            --primary-light: #e6fffa;
+            --bg-color: #f7fafc;
+            --text-color: #4a5568;
+            --box-bg: #ffffff;
+            --highlight: #fef08a; /* 蛍光ペンの黄色 */
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            /* 背景をかわいいドット柄に */
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#cbd5e0 2px, transparent 2px);
+            background-size: 20px 20px;
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* ヘッダーを丸くグラデーションでポップに */
+        header {
+            background: linear-gradient(135deg, #4fd1c5, #319795);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(49, 151, 149, 0.2);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            letter-spacing: 1.5px;
+        }
+
+        /* ふせん風のお知らせ欄 */
+        .notice-board {
+            background-color: #fffbeb;
+            padding: 25px 20px 20px;
+            margin-bottom: 35px;
+            border-radius: 8px 20px 20px 8px;
+            box-shadow: 3px 5px 10px rgba(0,0,0,0.06);
+            position: relative;
+            border-left: 6px solid #f6e05e;
+        }
+        
+        /* ふせんの上のテープ風装飾 */
+        .notice-board::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 120px;
+            height: 25px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .notice-board h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: #d97706;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 単元ごとのカード */
+        .unit-section {
+            background-color: var(--box-bg);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.04);
+            border: 2px solid #edf2f7;
+        }
+
+        /* 単元タイトルを可愛く装飾 */
+        .unit-section h2 {
+            background-color: var(--primary-light);
+            color: #285e61;
+            font-size: 1.3rem;
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 2px solid #b2f5ea;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            color: #2d3748;
+            border-bottom: 2px dashed #cbd5e0;
+            padding-bottom: 5px;
+        }
+
+        /* 絵文字を使った箇条書き */
+        ul.point-list {
+            padding-left: 0;
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        ul.point-list li {
+            margin-bottom: 12px;
+            padding-left: 1.8em;
+            position: relative;
+        }
+
+        ul.point-list li::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* 蛍光ペン風ハイライト（わかりやすさUP） */
+        .highlight {
+            background: linear-gradient(transparent 55%, var(--highlight) 55%);
+            font-weight: bold;
+            color: #1a202c;
+            padding: 0 2px;
+        }
+
+        /* リンクをボタン風にして押しやすく */
+        ul.links-list {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        ul.links-list li {
+            margin-bottom: 12px;
+        }
+
+        ul.links-list a {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 15px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        ul.links-list a:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(56, 178, 172, 0.2);
+        }
+
+        ul.links-list a::before {
+            content: "▶︎";
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 600px) {
+            .container {
+                padding: 40px 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .unit-section {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <header>
+            <h1>📖 英語科 学習ページ 🌟</h1>
+        </header>
+
+        <section class="notice-board">
+            <h2>📢 お知らせ</h2>
+            <p>ここにお知らせを書きます。（例：次回の単元テストの範囲、提出物の締め切りなど）</p>
+        </section>
+
+        <section class="unit-section">
+            <h2>📝 単元1：5文型</h2>
+            
+            <h3>💡 要点チェック</h3>
+            <ul class="point-list">
+                <li>英語の文は、動詞の種類によって<span class="highlight">5つの基本パターン</span>に分けられます。</li>
+                <li><span class="highlight">S（主語）</span>・<span class="highlight">V（動詞）</span>・<span class="highlight">O（目的語）</span>・<span class="highlight">C（補語）</span>の役割を理解しましょう。</li>
+                <li>文型を見分けることで、長く複雑な文も正確に訳せるようになります！</li>
+            </ul>
+
+            <h3>🚀 学習リンク</h3>
+            <ul class="links-list">
+                <li><a href="#">5文型の基本解説動画（ダミー）</a></li>
+                <li><a href="#">文型見極め・練習問題プリント（ダミー）</a></li>
+            </ul>
+        </section>
+
+        <section class="unit-section">
+            <h2>📝 単元2：仮定法</h2>
+            
+            <h3>💡 要点チェック</h3>
+            <ul class="point-list">
+                <li>「もし〜なら、…だろうに」という、<span class="highlight">現実とは違う仮定の話</span>をするときの表現です。</li>
+                <li>現在の事実に反する仮定は<span class="highlight">「過去形」を使う</span>のが最大のポイント！（仮定法過去）</li>
+                <li>If I were you, I would...（もし私があなたなら…）の形をしっかり覚えましょう。</li>
+            </ul>
+
+            <h3>🚀 学習リンク</h3>
+            <ul class="links-list">
+                <li><a href="#">仮定法過去のまとめスライド（ダミー）</a></li>
+                <li><a href="#">オンライン確認テスト：仮定法（ダミー）</a></li>
+            </ul>
+        </section>
+
+        <section class="unit-section">
+            <h2>📝 単元3：関係代名詞</h2>
+            
+            <h3>💡 要点チェック</h3>
+            <ul class="point-list">
+                <li>名詞（先行詞）を<span class="highlight">後ろから詳しく説明</span>（修飾）するための接着剤のような役割をします。</li>
+                <li>先行詞が「人」か「物・動物」かで、<span class="highlight">who, which, that</span> を使い分けます。</li>
+                <li>文の中での役割（主格・目的格など）の選び方のルールを表で整理しておきましょう！</li>
+            </ul>
+
+            <h3>🚀 学習リンク</h3>
+            <ul class="links-list">
+                <li><a href="#">関係代名詞の使い分け一覧表（ダミー）</a></li>
+                <li><a href="#">音読練習用：関係代名詞を含む長文（ダミー）</a></li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>※このページは授業用です。</p>
+        </footer>
+
+    </div>
+</body>
+</html>
