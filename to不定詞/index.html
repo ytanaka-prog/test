@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to不定詞 完全マスター！</title>
+    <style>
+        :root {
+            /* 今回は元気なオレンジ・イエロー系をテーマに */
+            --primary-color: #f6ad55; /* 明るいオレンジ */
+            --primary-light: #feebc8; /* 薄いオレンジ */
+            --bg-color: #fffaf0; /* 暖かい背景色 */
+            --text-color: #4a5568;
+            --box-bg: #ffffff;
+            --highlight: #fef08a; /* 蛍光ペンの黄色 */
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#e2e8f0 2px, transparent 2px);
+            background-size: 20px 20px;
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f6ad55, #ed8936);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(237, 137, 54, 0.2);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            letter-spacing: 1.5px;
+        }
+
+        .notice-board {
+            background-color: #fffbeb;
+            padding: 25px 20px 20px;
+            margin-bottom: 35px;
+            border-radius: 8px 20px 20px 8px;
+            box-shadow: 3px 5px 10px rgba(0,0,0,0.06);
+            position: relative;
+            border-left: 6px solid #f6e05e;
+        }
+        
+        .notice-board::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 120px;
+            height: 25px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .notice-board h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: #d97706;
+            display: flex;
+            align-items: center;
+        }
+
+        .unit-section {
+            background-color: var(--box-bg);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.04);
+            border: 2px solid #edf2f7;
+        }
+
+        .unit-section h2 {
+            background-color: var(--primary-light);
+            color: #c05621;
+            font-size: 1.3rem;
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 2px solid #fbd38d;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            color: #2d3748;
+            border-bottom: 2px dashed #cbd5e0;
+            padding-bottom: 5px;
+        }
+
+        ul.point-list {
+            padding-left: 0;
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        ul.point-list li {
+            margin-bottom: 12px;
+            padding-left: 1.8em;
+            position: relative;
+        }
+
+        ul.point-list li::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .highlight {
+            background: linear-gradient(transparent 55%, var(--highlight) 55%);
+            font-weight: bold;
+            color: #1a202c;
+            padding: 0 2px;
+        }
+
+        /* 例文用のボックス */
+        .example-box {
+            background-color: #f7fafc;
+            border-left: 4px solid var(--primary-color);
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .example-en {
+            font-weight: bold;
+            color: #2b6cb0;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        
+        .example-ja {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        ul.links-list {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        ul.links-list li {
+            margin-bottom: 12px;
+        }
+
+        ul.links-list a {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            color: #dd6b20;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 15px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        ul.links-list a:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(246, 173, 85, 0.2);
+        }
+
+        ul.links-list a::before {
+            content: "▶︎";
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 600px) {
+            .container {
+                padding: 40px 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .unit-section {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <header>
+            <h1>🍊 to不定詞 完全マスター！ 🌟</h1>
+        </header>
+
+        <section class="notice-board">
+            <h2>📢 お知らせ</h2>
+            <p>to不定詞（to＋動詞の原形）は、入試でもよく狙われる超・重要単元です！<br>
+            「名詞」「形容詞」「副詞」の3つの用法をしっかり区別できるようになりましょう。</p>
+        </section>
+
+        <section class="unit-section">
+            <h2>📝 用法1：名詞的用法</h2>
+            
+            <h3>💡 要点チェック</h3>
+            <ul class="point-list">
+                <li>「<span class="highlight">〜すること</span>」と訳します。</li>
+                <li>動詞を名詞に変身させる働きがあり、主語や目的語になります。</li>
+                <li>like(好き)、want(〜したい)などの後ろによく置かれます。</li>
+            </ul>
+
+            <div class="example-box">
+                <div class="example-en">I like <span class="highlight">to play</span> tennis.</div>
+                <div class="example-ja">（私はテニスを<span class="highlight">すること</span>が好きです。）</div>
+            </div>
+
+            <h3>🚀 学習リンク</h3>
+            <ul class="links-list">
+                <li><a href="#">名詞的用法の解説動画（ダミー）</a></li>
+                <li><a href="#">確認プリント：名詞的用法（ダミー）</a></li>
+            </ul>
+        </section>
+
+        <section class="unit-section">
+            <h2>📝 用法2：形容詞的用法</h2>
+            
+            <h3>💡 要点チェック</h3>
+            <ul class="point-list">
+                <li>「<span class="highlight">〜するための</span>」「<span class="highlight">〜すべき</span>」と訳します。</li>
+                <li>直前にある名詞を、<span class="highlight">後ろから</span>説明（修飾）します。</li>
+                <li>time(時間)、things(こと)、something(何か)などの単語と相性バツグンです。</li>
+            </ul>
+
+            <div class="example-box">
+                <div class="example-en">I have a lot of homework <span class="highlight">to do</span>.</div>
+                <div class="example-ja">（私には<span class="highlight">すべき</span>宿題がたくさんあります。）</div>
+            </div>
+
+            <h3>🚀 学習リンク</h3>
+            <ul class="links-list">
+                <li><a href="#">形容詞的用法の解説スライド（ダミー）</a></li>
+                <li><a href="#">英作文トレーニング：形容詞的用法（ダミー）</a></li>
+            </ul>
+        </section>
+
+        <section class="unit-section">
+            <h2>📝 用法3：副詞的用法</h2>
+            
+            <h3>💡 要点チェック</h3>
+            <ul class="point-list">
+                <li>「<span class="highlight">〜するために</span>（目的）」や「<span class="highlight">〜して</span>（原因）」と訳します。</li>
+                <li>動詞や形容詞を説明（修飾）する働きがあります。</li>
+                <li>文の一番最後や、感情を表す形容詞（happy, sadなど）の後ろによく来ます。</li>
+            </ul>
+
+            <div class="example-box">
+                <div class="example-en">I went to the park <span class="highlight">to play</span> soccer.</div>
+                <div class="example-ja">（私はサッカーを<span class="highlight">するために</span>公園へ行きました。）</div>
+            </div>
+
+            <h3>🚀 学習リンク</h3>
+            <ul class="links-list">
+                <li><a href="#">副詞的用法の見分け方動画（ダミー）</a></li>
+                <li><a href="#">3用法 総復習テスト（ダミー）</a></li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>※このページは授業用です。</p>
+        </footer>
+
+    </div>
+</body>
+</html>
